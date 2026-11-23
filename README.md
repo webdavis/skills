@@ -44,3 +44,14 @@ hermes skills install webdavis/skills/plugins/clean-code/skills/clean-code
 hermes skills install webdavis/skills/plugins/tiktok-crawling/skills/tiktok-crawling
 hermes skills install webdavis/skills/plugins/gw/skills/conventional-commits
 ```
+
+## Turning on the `gw` plugin's rules
+
+Copy this line into an `AGENTS.md` (or `CLAUDE.md`) so agents load the `gw` skill before any work:
+
+```
+Load the `gw` skill before working in a git repository.
+```
+
+`gw` 0.2.0 replaces the `git` plugin. Remove `git@webdavis` first (`claude plugin uninstall git@webdavis`,
+`codex plugin remove git@webdavis`), since both carry skills of the same names.
