@@ -5,9 +5,11 @@ import { SKILL_NAMES } from "./skill-arguments.js";
 
 type Suggestions = { items: AutocompleteItem[]; prefix: string };
 
+const CHIP_NAMES = SKILL_NAMES.flatMap((name) => [name, `gw/${name}`]);
+
 // omp turns a picked /skill:<name> into a chip whose label stands in the prompt until it is sent.
 function withSkillChipTyped(text: string): string {
-  const skill = SKILL_NAMES.find((name) => text.startsWith(`${skillChipLabel(name)} `));
+  const skill = CHIP_NAMES.find((name) => text.startsWith(`${skillChipLabel(name)} `));
   return skill ? `/skill:${skill}${text.slice(skillChipLabel(skill).length)}` : text;
 }
 

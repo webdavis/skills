@@ -72,7 +72,7 @@ In omp and Claude Code the `gw` plugin completes the arguments of its skills as 
 
 GitHub branches are the ones git saw at the last fetch. Pull requests come from `gh` in the background and are kept for 30 seconds, so the first list after a while may show none; without `gh` none are shown. In the worktree lists, the worktree the agent last worked in comes first, marked `agent`.
 
-omp names the skills `/skill:<name>`, and completes them there; its own `/worktree` command keeps omp's completion. Claude Code completes both `/<name>` and `/gw:<name>`, from the first letter of an argument. Codex has no way for a plugin to complete arguments.
+omp names the skills `/skill:<name>`, or `/skill:gw/<name>` when another skill has the same name, and completes both; its own `/worktree` command keeps omp's completion. Claude Code completes both `/<name>` and `/gw:<name>`, from the first letter of an argument. Codex has no way for a plugin to complete arguments.
 
 ## Seeing which worktree the agent works in
 

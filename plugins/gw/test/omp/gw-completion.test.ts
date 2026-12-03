@@ -40,6 +40,16 @@ test("a space after the skill chip omp puts in place of /skill:worktree shows th
   expect(suggestions?.items.length).toBeGreaterThan(0);
 });
 
+test("omp's namespaced /skill:gw/worktree and its chip show the same suggestions as /skill:worktree", async () => {
+  const { context } = await makeSUT();
+  const typed = "/skill:worktree ";
+  const expected = await context.autocomplete.getSuggestions([typed], 0, typed.length);
+
+  for (const line of ["/skill:gw/worktree ", `${skillChipLabel("gw/worktree")} `]) {
+    expect(await context.autocomplete.getSuggestions([line], 0, line.length)).toEqual(expected);
+  }
+});
+
 test("picking a name in omp writes it over the word being typed", async () => {
   const { context } = await makeSUT();
   const lines = ["/skill:worktree delete fe"];

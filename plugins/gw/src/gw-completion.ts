@@ -8,8 +8,9 @@ import { OmpAgentStatus } from "./omp-agent-status.js";
 import { OmpAutocomplete } from "./omp-autocomplete.js";
 import { PullRequestCache } from "./pull-request-cache.js";
 
-// omp names a plugin's skills /skill:<name>, and its own /worktree command is not this plugin's.
-const SKILL_COMMAND_PREFIXES = ["skill:"];
+// omp names a plugin's skills /skill:<name>, or /skill:gw/<name> when another skill has the same name, and its own
+// /worktree command is not this plugin's.
+const SKILL_COMMAND_PREFIXES = ["skill:", "skill:gw/"];
 
 export default function gwExtension(pi: Pick<ExtensionAPI, "on">) {
   const cache = new PullRequestCache();
