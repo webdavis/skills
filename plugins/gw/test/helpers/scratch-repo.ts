@@ -2,6 +2,9 @@ import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
+// This machine's own git settings, such as signing every commit, would slow the scratch repositories or stall them.
+const WITHOUT_THIS_MACHINES_GIT_CONFIG = { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" };
+
 export class ScratchRepo {
   readonly path = realpathSync(mkdtempSync(join(tmpdir(), "gw-completion-")));
 
@@ -76,7 +79,7 @@ export class ScratchRepo {
 
   onGitHub(...branches: string[]): this {
     const origin = `${this.path}-origin`;
-    Bun.spawnSync(["git", "init", "--quiet", "--bare", origin]);
+    Bun.spawnSync(["git", "init", "--quiet", "--bare", origin], { env: WITHOUT_THIS_MACHINES_GIT_CONFIG });
     this.git("remote", "add", "origin", origin);
     for (const branch of branches) this.git("push", "--quiet", "origin", `HEAD:refs/heads/${branch}`);
     this.git("fetch", "--quiet", "origin");
@@ -91,7 +94,7 @@ export class ScratchRepo {
   }
 
   private git(...args: string[]): void {
-    const result = Bun.spawnSync(["git", ...args], { cwd: this.path });
+    const result = Bun.spawnSync(["git", ...args], { cwd: this.path, env: WITHOUT_THIS_MACHINES_GIT_CONFIG });
     if (result.exitCode !== 0) throw new Error(`git ${args.join(" ")}: ${result.stderr}`);
   }
 }
